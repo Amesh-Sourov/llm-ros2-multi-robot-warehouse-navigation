@@ -1,0 +1,3 @@
+trial_id,platform,target_lot,success,replans,duration_s
+1,OpenRouter,green,1,32,33.06
+2,OpenRouter,red,1,13,13.36
