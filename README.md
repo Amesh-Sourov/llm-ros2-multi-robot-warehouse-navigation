@@ -65,12 +65,12 @@ The two robots use separate namespaces and robot-specific Nav2 parameter files. 
 ## Repository structure
 
 ```text
-llm-ros2-multi-robot-warehouse/
+llm-ros2-multi-robot-warehouse-navigation/
 ├── README.md
 ├── .gitignore
 ├── docs/
 │   └── SAF_IEEE_6pages.pdf
-└── ros4_ws/
+└── ros2_ws/
     └── src/
         └── warehouse_bot/
             ├── config/
@@ -102,13 +102,17 @@ Generated ROS 2 directories such as `build/`, `install/`, and `log/` should not 
 
 > The package metadata identifies ROS 2 Jazzy and Gazebo Harmonic as the target environment. The exact dependency versions used for the original experiments were not pinned in the project archive.
 
+## Platform note
+
+This repository contains a ROS 2 Jazzy and Gazebo Harmonic simulation. The launch and build commands below are written for an Ubuntu environment with ROS 2 Jazzy installed. If you are managing the Git repository from Windows, that is fine; run the ROS 2 simulation from a compatible Ubuntu/Linux ROS 2 environment rather than assuming these Linux commands run directly in Windows PowerShell.
+
 ## Setup
 
 ### 1. Install the required environment
 
 Install ROS 2 Jazzy and the Gazebo/ROS integration packages for your Ubuntu installation. Install the Nav2 packages and development tools required by the workspace.
 
-The workspace uses packages including:
+In this repository, the ROS 2 workspace directory is named `ros2_ws`. The workspace uses packages including:
 
 - `rclpy`
 - `geometry_msgs`
@@ -135,7 +139,7 @@ Replace `<YOUR_USERNAME>` with your GitHub username.
 ```bash
 source /opt/ros/jazzy/setup.bash
 
-cd ros4_ws
+cd ros2_ws
 
 rosdep install --from-paths src --ignore-src -r -y
 
@@ -148,7 +152,7 @@ If you open a new terminal, source both the ROS 2 installation and the workspace
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-source ~/path/to/llm-ros2-multi-robot-warehouse/ros4_ws/install/setup.bash
+source ~/path/to/llm-ros2-multi-robot-warehouse/ros2_ws/install/setup.bash
 ```
 
 ## Running the simulation
